@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>🍭 电商闯关乐园 · 合格标准100%</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+            background: #f9f7fc;
+            color: #2d2a3e;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 24px 26px 34px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0eef6;
+            margin-bottom: 24px;
+            transition: 0.2s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f0eef6;
+            color: #2d2a3e;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ffb3b3, #ff8a8a);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(255, 138, 138, 0.3);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: scale(1.03);
+            box-shadow: 0 6px 18px rgba(255, 138, 138, 0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .btn-secondary {
+            background: #d9e6f2;
+            color: #2d2a3e;
+        }
+        .btn-secondary:hover {
+            background: #c2d6e8;
+        }
+        .btn-success {
+            background: #b5e6b5;
+            color: #1f4f1f;
+        }
+        .btn-danger {
+            background: #fcc;
+            color: #8a2e2e;
+        }
+        .btn-danger:hover {
+            background: #fbb;
+        }
+
+        .home-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, #f9a8a8, #f6b0d0, #b8c7f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .home-sub {
+            text-align: center;
+            color: #7a6f8a;
+            font-size: 1rem;
+            border-bottom: 2px dashed #e8e0f0;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .student-grid::-webkit-scrollbar { width: 6px; }
+        .student-grid::-webkit-scrollbar-track { background: #f0ecf8; border-radius: 8px; }
+        .student-grid::-webkit-scrollbar-thumb { background: #d0c8e0; border-radius: 8px; }
+
+        .student-btn {
+            background: #f8f6fc;
+            border: 2px solid #e8e0f0;
+            color: #2d2a3e;
+            padding: 12px 6px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            line-height: 1.3;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .student-btn:hover {
+            background: #ffffff;
+            border-color: #f6b0d0;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(246, 176, 208, 0.2);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .top-bar .student-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4a3f5c;
+        }
+
+        .level-indicators {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 12px 0 16px;
+        }
+        .level-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: #f0ecf8;
+            border: 2px solid #e0d8ec;
+            color: #a094b0;
+            transition: 0.2s;
+            cursor: default;
+        }
+        .level-dot.active {
+            border-color: #ff8a8a;
+            background: #fff0f0;
+            color: #d65a5a;
+            box-shadow: 0 0 0 4px rgba(255, 138, 138, 0.15);
+        }
+        .level-dot.completed {
+            background: #d4edda;
+            border-color: #88c88a;
+            color: #2d6e2d;
+        }
+        .level-dot.locked {
+            opacity: 0.5;
+            filter: grayscale(0.3);
+        }
+        .dot-label {
+            font-size: 0.55rem;
+            margin-top: 1px;
+        }
+
+        .level-header {
+            background: #f8f6fc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 6px solid #ffb3b3;
+        }
+        .level-header .level-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3f3552;
+        }
+        .level-header .level-badge {
+            background: #ffb3b3;
+            color: #fff;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .level-header .level-standard {
+            width: 100%;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            color: #7a6f8a;
+            border-top: 1px dashed #e0d8ec;
+            padding-top: 6px;
+        }
+        .level-header .level-standard strong {
+            color: #c45a7a;
+        }
+
+        .progress-bar-wrap {
+            background: #f0ecf8;
+            border-radius: 40px;
+            height: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f9a8a8, #f6b0d0);
+            border-radius: 40px;
+            transition: width 0.4s ease;
+        }
+
+        .question-block {
+            background: #faf8fe;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border: 1px solid #ede8f5;
+            transition: 0.2s;
+        }
+        .question-block.correct {
+            border-left: 6px solid #88c88a;
+            background: #f4faf4;
+        }
+        .question-block.wrong {
+            border-left: 6px solid #f6a0a0;
+            background: #fdf5f5;
+        }
+        .q-header {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+        .q-index {
+            background: #e8e0f0;
+            border-radius: 40px;
+            padding: 0 14px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #5a4f6e;
+        }
+        .q-type {
+            font-size: 0.65rem;
+            background: #d9e6f2;
+            padding: 0 12px;
+            border-radius: 40px;
+            color: #3f5a7a;
+        }
+        .q-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .q-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .q-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 1px solid #e8e0f0;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.92rem;
+        }
+        .q-options label:hover {
+            background: #f8f6fc;
+            border-color: #d0c8e0;
+        }
+        .q-options input[type="radio"] {
+            accent-color: #ff8a8a;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .q-fill input {
+            background: #ffffff;
+            border: 1px solid #e8e0f0;
+            color: #2d2a3e;
+            padding: 8px 14px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 320px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .q-fill input:focus {
+            border-color: #f6b0d0;
+            box-shadow: 0 0 0 3px rgba(246, 176, 208, 0.2);
+        }
+        .q-fill input.correct {
+            border-color: #88c88a;
+            background: #f4faf4;
+        }
+        .q-fill input.wrong {
+            border-color: #f6a0a0;
+            background: #fdf5f5;
+        }
+        .q-judge {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .q-judge button {
+            background: #ffffff;
+            border: 1px solid #e8e0f0;
+            color: #2d2a3e;
+            padding: 6px 26px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .q-judge button:hover:not(:disabled) {
+            background: #f8f6fc;
+            border-color: #d0c8e0;
+        }
+        .q-judge button.selected-true {
+            background: #d4edda;
+            border-color: #88c88a;
+            color: #1f4f1f;
+        }
+        .q-judge button.selected-false {
+            background: #fdd;
+            border-color: #f6a0a0;
+            color: #7a2e2e;
+        }
+        .q-judge button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .q-feedback {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            background: #f8f6fc;
+            border-left: 4px solid #d0c8e0;
+            display: none;
+        }
+        .q-feedback.show {
+            display: block;
+        }
+        .q-feedback .fb-answer {
+            font-weight: 600;
+            color: #c45a7a;
+        }
+        .q-feedback .fb-explain {
+            color: #6a5f7e;
+            margin-top: 2px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .level-complete {
+            text-align: center;
+            padding: 30px 0;
+        }
+        .level-complete .trophy {
+            font-size: 4.5rem;
+        }
+        .level-complete h2 {
+            font-size: 2rem;
+            color: #4a3f5c;
+        }
+        .level-complete .standard-pass {
+            color: #2d6e2d;
+            font-weight: 600;
+            background: #d4edda;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 40px;
+            margin-top: 6px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ede8f5;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background: #f8f6fc;
+            color: #4a3f5c;
+            font-weight: 600;
+        }
+        tr:hover td {
+            background: #faf8fe;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-success { background: #d4edda; color: #1f4f1f; }
+        .badge-danger { background: #fdd; color: #7a2e2e; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+
+        .modal-overlay {
+            position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(45, 42, 62, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 32px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .modal-card h2 {
+            color: #4a3f5c;
+            margin-bottom: 8px;
+        }
+        .modal-card .close-btn {
+            float: right;
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #a094b0;
+        }
+        .modal-card .close-btn:hover {
+            color: #4a3f5c;
+        }
+        .detail-item {
+            background: #faf8fe;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-left: 4px solid #d0c8e0;
+        }
+        .detail-item .q-text {
+            font-weight: 500;
+        }
+        .detail-item .meta {
+            font-size: 0.78rem;
+            color: #7a6f8a;
+            margin-top: 4px;
+        }
+        .login-log {
+            background: #f8f6fc;
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin: 4px 0;
+            font-size: 0.85rem;
+        }
+
+        .login-overlay {
+            position: fixed;
+            top:0;left:0;right:0;bottom:0;
+            background: rgba(45, 42, 62, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .login-box {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .login-box h2 {
+            text-align: center;
+            color: #4a3f5c;
+            margin-bottom: 20px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 40px;
+            border: 2px solid #e8e0f0;
+            background: #faf8fe;
+            color: #2d2a3e;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            outline: none;
+        }
+        .login-box input:focus {
+            border-color: #f6b0d0;
+        }
+        .login-box .error-msg {
+            color: #d65a5a;
+            font-size: 0.9rem;
+            text-align: center;
+            min-height: 24px;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, #f9a8a8, #f6b0d0);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(246, 176, 208, 0.3);
+        }
+        .login-box button:hover {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 16px 14px; }
+            .home-title { font-size: 1.8rem; }
+            .student-grid { grid-template-columns: repeat(auto-fill, minmax(80px,1fr)); }
+            .level-dot { width: 38px; height: 38px; font-size: 0.6rem; }
+            .modal-card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app"></div>
+
+<script>
+    // ============================================================
+    //  1. 学生名单 (44人)
+    // ============================================================
+    const STUDENTS = [
+        '蔡子睿','陈俊恺','陈峻浩','陈凯轩','成焱轩','池杨杨','单子骞',
+        '冯之谦','高安琪','谷亚骏','何夏影','胡佳依旋','黄皓楠','李雨婷',
+        '林宸宇','林政伟','刘昊','刘思辰','刘雨欣','彭子淇','全子贤',
+        '阮万锐','时嘉祥','宋超翔','孙凌怡','覃芳菲','王晨曦','王同鑫',
+        '王滢洛','王子康','魏欣晨','翁舒婷','吴佳栩','吴俊熙','吴优璇',
+        '谢子贤','姚纪辰','尤忠旭','张钦','郑若烯','郑宇杭','朱智瑞',
+        '卓一依','邹静怡'
+    ];
+
+    // ============================================================
+    //  2. 完整关卡数据 (11关, 每关20题)
+    // ============================================================
+    const LEVELS_DATA = [
+        // 项目2 零售目标
+        {
+            name: '零售目标制定与分解',
+            choice: [
+                { q: '零售目标最主要的作用是（  ）', opts: ['增加员工工资', '指引企业方向', '降低产品成本', '扩大仓库面积'], ans: 1, exp: '指引企业方向是首要作用。' },
+                { q: '将年度销售总目标分解到各门店，属于哪种分解方法？（  ）', opts: ['时间分解法', '地域分解法', '商品分解法', '客户分解法'], ans: 1, exp: '按门店所在地域分解为地域分解法。' },
+                { q: '"本季度客户满意度达到95%" 这一目标，最能体现SMART原则中的（  ）', opts: ['具体性', '可衡量性', '可实现性', '时限性'], ans: 1, exp: '95%是明确可衡量的指标。' },
+                { q: '制定零售目标的第一个步骤是（  ）', opts: ['设定目标', '制定策略', '收集数据和资料', '执行与监控'], ans: 2, exp: '流程第一步是收集数据和资料。' },
+                { q: '下列哪个不是制定零售目标的流程环节？（  ）', opts: ['评估反馈', '确定目标市场', '商品采购', '制订计划'], ans: 2, exp: '商品采购是另一个项目的内容。' },
+                { q: '将公司总目标分解为各部门子目标，属于（  ）', opts: ['时间分解法', '顶层目标分解法', '地域分解法', '商品分解法'], ans: 1, exp: '从公司到部门属于顶层分解。' },
+                { q: '"今年年底前实现销售额增长10%" 缺乏SMART原则中的哪一项？（  ）', opts: ['具体性', '可衡量性', '相关性', '时限性'], ans: 2, exp: '未说明与整体战略的相关性。' },
+                { q: '零售目标分解时，按春夏秋冬四季分配任务，属于（  ）', opts: ['时间分解法', '客户分解法', '商品分解法', '地域分解法'], ans: 0, exp: '按季节划分是时间维度。' },
+                { q: '执行与监控环节之后，下一步应该是（  ）', opts: ['设定目标', '评估反馈', '制定策略', '收集资料'], ans: 1, exp: '流程最后一步是评估反馈。' },
+                { q: '关于零售目标，以下说法正确的是（  ）', opts: ['目标一旦设定就不能更改', '目标应模糊以保持灵活性', '目标需要可衡量', '目标只与销售部门有关'], ans: 2, exp: '目标必须可衡量。' }
+            ],
+            fill: [
+                { q: 'SMART原则中，"A"代表 ______。', ans: '可实现的' },
+                { q: '制定零售目标的完整流程共有 ______ 个步骤。', ans: '7' },
+                { q: '将年度目标分解到每月、每周，属于 ______ 分解法。', ans: '时间' },
+                { q: '零售目标的三大作用包括指引方向、激发动力和 ______。', ans: '衡量标准' },
+                { q: '在制定目标前，需要先确定 ______ 市场。', ans: '目标' }
+            ],
+            judge: [
+                { q: '零售目标只需要考虑销售额，不需要考虑客户满意度。', ans: false, exp: '目标应全面，包括客户指标。' },
+                { q: '地域分解法适用于拥有多个区域门店的零售企业。', ans: true, exp: '区域门店适用地域分解。' },
+                { q: '制定目标后无需监控执行情况，只需等待结果。', ans: false, exp: '必须执行与监控。' },
+                { q: '可衡量性要求目标能用数据或标准来验证。', ans: true, exp: '可衡量性正如此定义。' },
+                { q: '商品分解法是将总目标按不同商品类别进行拆分。', ans: true, exp: '按商品种类拆分。' }
+            ]
+        },
+        // 项目3 商品管理
+        {
+            name: '零售商品管理',
+            choice: [
+                { q: '商品规划的首要目的是（  ）', opts: ['提高员工福利', '满足市场需求和优化结构', '降低生产成本', '增加店铺数量'], ans: 1, exp: '满足市场需求、优化结构是核心。' },
+                { q: '在一家服装店中，基本款T恤占销售额的70%，它们属于（  ）', opts: ['主力商品', '辅助商品', '关联商品', '滞销商品'], ans: 0, exp: '占比70%为主力商品。' },
+                { q: '商品定位不包含以下哪项？（  ）', opts: ['商品规格', '商品价格', '商品运输方式', '商品包装'], ans: 2, exp: '运输是物流，不属于定位内容。' },
+                { q: '将牙刷和牙膏放在一起销售，这是运用了（  ）', opts: ['季节性策略', '互补性策略', '促销策略', '跨界合作'], ans: 1, exp: '互补搭配销售。' },
+                { q: '商品管理控制策略中，对商品进行ABC分类属于（  ）', opts: ['采购管理', '分类管理', '价格管理', '库存管理'], ans: 1, exp: 'ABC分类是分类管理。' },
+                { q: '某个商品在夏季销量很高，冬季几乎为零，应采用（  ）', opts: ['互补性策略', '季节性策略', '跨界合作', '数据分析'], ans: 1, exp: '适应季节变化。' },
+                { q: '商品结构中，关联商品占比一般为（  ）', opts: ['70%', '20%', '10%', '50%'], ans: 2, exp: '关联商品占10%。' },
+                { q: '以下哪个不是商品组合的应用策略？（  ）', opts: ['促销策略', '跨界合作', '供应商管理', '数据分析'], ans: 2, exp: '供应商管理不属于商品组合应用。' },
+                { q: '商品规划包括市场调研、商品定位、组合、（  ）、价格、营销、库存管理。', opts: ['供应链', '财务', '人力资源', '售后服务'], ans: 0, exp: '供应链是规划要素之一。' },
+                { q: '商品管理控制策略中，制定折扣和促销价属于（  ）', opts: ['分类管理', '采购管理', '价格管理', '陈列管理'], ans: 2, exp: '价格管理包括定价和促销价。' }
+            ],
+            fill: [
+                { q: '商品结构中，辅助商品占比约为 ______%。', ans: '20' },
+                { q: '商品定位是对商品的品种、规格、价格、包装、______ 及服务等方面的确定。', ans: '档次' },
+                { q: '两个不同品牌联名推出商品，属于 ______ 策略。', ans: '跨界合作' },
+                { q: '商品管理控制策略包括分类、采购、价格、库存、______ 与组合、促销。', ans: '陈列' },
+                { q: '商品规划的基础是 ______ 调研。', ans: '市场' }
+            ],
+            judge: [
+                { q: '主力商品越多越好，最好达到100%。', ans: false, exp: '应保持合理比例，70%为宜。' },
+                { q: '商品定位一旦确定就不能改变。', ans: false, exp: '可根据市场动态调整。' },
+                { q: '数据分析可以帮助优化商品组合。', ans: true, exp: '数据分析是重要应用。' },
+                { q: '陈列与组合管理属于商品管理控制策略之一。', ans: true, exp: '明确列出的策略。' },
+                { q: '商品规划只适用于大型零售企业，小型店铺不需要。', ans: false, exp: '所有零售企业都需要。' }
+            ]
+        },
+        // 项目4 商品采购
+        {
+            name: '零售商品采购',
+            choice: [
+                { q: '商品采购渠道选择的首要原则是（  ）', opts: ['渠道精简', '利润最高', '供应商最多', '运输最快'], ans: 0, exp: '精简是首要原则。' },
+                { q: '采购流程中，签订合同属于哪个环节？（  ）', opts: ['采购准备', '洽谈签约', '跟踪货物', '验收入库'], ans: 1, exp: '洽谈签约包含合同签署。' },
+                { q: '以下哪个不是商品采购渠道选择的原则？（  ）', opts: ['品质保证', '风险可控', '灵活适应', '品牌知名度'], ans: 3, exp: '品牌知名度不是选择原则。' },
+                { q: '验收商品数量和质量，应在哪个环节完成？（  ）', opts: ['财务结算', '后续评价', '验收入库', '跟踪货物'], ans: 2, exp: '验收入库负责质量数量核对。' },
+                { q: '采购渠道选择时强调"减少中间环节"，体现的是（  ）', opts: ['路线最短', '渠道精简', '经济节约', '风险可控'], ans: 1, exp: '精简意味着减少中间环节。' },
+                { q: '采购流程的最后一个环节是（  ）', opts: ['验收入库', '财务结算', '后续评价', '跟踪货物'], ans: 2, exp: '后续评价是最后一步。' },
+                { q: '选择供应商时，评估其信誉和经营稳定性，属于（  ）', opts: ['品质保证', '风险可控', '灵活适应', '经济节约'], ans: 1, exp: '评估风险属于风险可控。' },
+                { q: '采购准备阶段不需要做的工作是（  ）', opts: ['市场调查', '确定采购数量', '支付货款', '选择供应商'], ans: 2, exp: '支付货款在财务结算环节。' },
+                { q: '跟踪货物环节的主要目的是（  ）', opts: ['确认合同条款', '确保货物按时发出和运输', '进行质量检验', '支付尾款'], ans: 1, exp: '跟踪货物关注运输过程。' },
+                { q: '财务结算完成后，企业对采购过程进行总结和评价，属于（  ）', opts: ['后续评价', '跟踪货物', '验收入库', '洽谈签约'], ans: 0, exp: '后续评价正是总结反馈。' }
+            ],
+            fill: [
+                { q: '采购渠道选择原则中，要求成本最低的是 ______。', ans: '经济节约' },
+                { q: '采购流程的第一步是 ______。', ans: '采购准备' },
+                { q: '品质保证原则要求供应商提供 ______ 稳定的商品。', ans: '质量' },
+                { q: '验收入库时，若发现数量不符，应如何处理？（填写原则）______。', ans: '按合同处理' },
+                { q: '灵活适应原则要求采购渠道能根据 ______ 变化快速调整。', ans: '市场' }
+            ],
+            judge: [
+                { q: '采购渠道越长越好，可以增加商品种类。', ans: false, exp: '应精简。' },
+                { q: '后续评价环节可有可无，不影响采购质量。', ans: false, exp: '后续评价有助于改进。' },
+                { q: '采购准备阶段需要收集市场信息和供应商资料。', ans: true, exp: '准备阶段需调研。' },
+                { q: '经济节约仅指采购单价最低，不考虑运输和仓储成本。', ans: false, exp: '经济节约考虑综合成本。' },
+                { q: '风险可控原则要求避免与信誉差的供应商合作。', ans: true, exp: '风险可控即规避不良供应商。' }
+            ]
+        },
+        // 项目5 整合营销
+        {
+            name: '零售商品整合营销',
+            choice: [
+                { q: '促销的核心目的是（  ）', opts: ['提高产品价格', '促进消费和提升销量', '减少库存成本', '增加员工数量'], ans: 1, exp: '促销最终目的是促进销售。' },
+                { q: '电视广告属于（  ）', opts: ['人员促销', '销售促进', '广告', '公共关系'], ans: 2, exp: '电视广告是广告形式。' },
+                { q: '"买一赠一"活动属于非人员促销中的（  ）', opts: ['广告', '销售促进', '直接营销', '公共关系'], ans: 1, exp: '买赠是销售促进。' },
+                { q: '整合营销传播要求（  ）', opts: ['各渠道信息完全一致', '各渠道信息可以相互矛盾', '只使用数字渠道', '忽略目标消费者'], ans: 0, exp: '信息一致是核心。' },
+                { q: '以下哪个是促销的作用？（  ）', opts: ['提高生产成本', '降低产品质量', '稳定市场', '减少竞争者'], ans: 2, exp: '稳定市场是作用之一。' },
+                { q: '企业举办公益捐款活动，提升品牌形象，属于（  ）', opts: ['广告', '销售促进', '公共关系', '直接营销'], ans: 2, exp: '公益活动属于公共关系。' },
+                { q: '人员促销的特点是（  ）', opts: ['覆盖面广', '互动性强，可针对客户需求', '成本低廉', '信息传递单向'], ans: 1, exp: '人员促销可双向互动。' },
+                { q: '下列哪个不是整合营销传播的工具？（  ）', opts: ['传统广告', '数字营销', '公共关系', '产品研发'], ans: 3, exp: '产品研发不是营销传播工具。' },
+                { q: '短期优惠券、折扣、抽奖等活动属于（  ）', opts: ['人员促销', '广告', '销售促进', '直接营销'], ans: 2, exp: '短期激励属销售促进。' },
+                { q: '促销活动中，"突出优势"的作用是指（  ）', opts: ['强调产品优于竞品的特点', '降低产品价格', '增加产品种类', '改变产品包装'], ans: 0, exp: '突出优势即强调优点。' }
+            ],
+            fill: [
+                { q: '促销的常用方式分为人员促销和 ______ 促销。', ans: '非人员' },
+                { q: '整合营销传播的英文缩写是 ______。', ans: 'IMC' },
+                { q: '非人员促销包括广告、销售促进、公共关系和 ______。', ans: '直接营销' },
+                { q: '促销的作用有传递信息、突出优势、促进消费和 ______。', ans: '稳定市场' },
+                { q: '协调不同传播渠道，确保信息一致性，属于 ______ 传播。', ans: '整合营销' }
+            ],
+            judge: [
+                { q: '促销只能在短期内使用，长期促销没有效果。', ans: false, exp: '长期也可用，但短期更常见。' },
+                { q: '公共关系的主要目的是直接提升当期销售额。', ans: false, exp: '公关旨在建立形象，非直接销售。' },
+                { q: '整合营销传播要求线上线下信息统一。', ans: true, exp: '一致性原则。' },
+                { q: '销售促进包括打折、赠品、抽奖等形式。', ans: true, exp: '这些是典型销售促进。' },
+                { q: '广告属于人员促销方式。', ans: false, exp: '广告属于非人员促销。' }
+            ]
+        },
+        // 项目6 网上商店
+        {
+            name: '网上商店与电商模式',
+            choice: [
+                { q: '网上商店的典型组织形式是（  ）', opts: ['实体商场', '互联网上的虚拟商场', '电话购物', '电视购物'], ans: 1, exp: '虚拟商场。' },
+                { q: '淘宝上的个人卖家向消费者销售二手书籍，属于（  ）', opts: ['B2B', 'B2C', 'C2C', 'O2O'], ans: 2, exp: '个人对个人。' },
+                { q: '天猫商城属于（  ）模式。', opts: ['C2C', 'B2C', 'B2B', 'O2O'], ans: 1, exp: '企业对人。' },
+                { q: '小程序类网上商店的优点是（  ）', opts: ['功能强大，界面精美', '无需下载，扫码即用', '不依赖任何平台', '购物时间短'], ans: 1, exp: '即扫即用。' },
+                { q: '新媒体平台网上商店的缺点主要是（  ）', opts: ['访问速度慢', '需要预装软件', '消费者容易冲动消费', '无法互动'], ans: 2, exp: '容易冲动消费。' },
+                { q: '阿里巴巴1688网站属于（  ）', opts: ['C2C', 'B2C', 'B2B', 'O2O'], ans: 2, exp: '企业对企业。' },
+                { q: '网页类网上商店的缺点是（  ）', opts: ['需要记忆网址或依赖浏览器', '必须下载软件', '界面简单', '互动性差'], ans: 0, exp: '需记忆网址或依赖浏览器。' },
+                { q: '以下哪个是O2O模式的典型例子？（  ）', opts: ['淘宝网', '京东商城', '美团外卖', '拼多多'], ans: 2, exp: '线上点单线下配送。' },
+                { q: '软件类网上商店（APP）的优点包括（  ）', opts: ['无需安装', '可进行专属推荐和便捷支付', '不占手机内存', '界面简单'], ans: 1, exp: '专属推荐和便捷支付。' },
+                { q: '哪种网店类型购物形式多样、互动性强？（  ）', opts: ['网页类', '软件类', '小程序类', '新媒体平台类'], ans: 3, exp: '新媒体平台互动性强。' }
+            ],
+            fill: [
+                { q: '网上商店又称"虚拟商店"或"______ 商场"。', ans: '电子' },
+                { q: 'C2C模式的典型代表平台是 ______。', ans: '淘宝集市' },
+                { q: 'B2B模式中，交易双方都是 ______（企业/个人）。', ans: '企业' },
+                { q: '小程序类网上商店只能搭载在 ______ 等平台内部使用。', ans: '微信' },
+                { q: '新媒体平台网上商店容易导致消费者 ______ 消费。', ans: '冲动' }
+            ],
+            judge: [
+                { q: '所有网上商店都必须下载APP才能使用。', ans: false, exp: '还有网页、小程序等。' },
+                { q: 'O2O模式强调线上和线下的融合。', ans: true, exp: '线上到线下融合。' },
+                { q: '网页类网上商店不需要网络即可访问。', ans: false, exp: '需要网络。' },
+                { q: '天猫和京东都是B2C模式的代表。', ans: true, exp: '两者都是B2C。' },
+                { q: '小程序类网店界面丰富，图片精美，体验最好。', ans: false, exp: '小程序界面简单，美观度低。' }
+            ]
+        },
+        // 项目7 客户服务
+        {
+            name: '客户服务与沟通',
+            choice: [
+                { q: '客户服务的最终目标是（  ）', opts: ['提高产品价格', '确保客户满意度和忠诚度', '减少员工数量', '增加广告投入'], ans: 1, exp: '确保满意度和忠诚度。' },
+                { q: '客服说"我非常理解您的感受"，体现了（  ）', opts: ['尊重客户', '积极倾听', '同理心', '清晰表达'], ans: 2, exp: '同理心即感同身受。' },
+                { q: '沟通中，用简洁明了的语言传递信息，属于（  ）', opts: ['同理心', '积极倾听', '清晰表达', '快速响应'], ans: 2, exp: '清晰表达。' },
+                { q: '客服人员在接到投诉后，首先应该（  ）', opts: ['直接提供解决方案', '认真倾听并了解需求', '转接给其他同事', '结束通话'], ans: 1, exp: '先倾听了解。' },
+                { q: '以下哪个不是客服人员应具备的素质？（  ）', opts: ['耐心细致', '强大的抗压能力', '出色的编程能力', '良好的服务态度'], ans: 2, exp: '编程非客服必需。' },
+                { q: '沟通原则中，要求不泄露客户个人信息的是（  ）', opts: ['维护企业形象', '保护客户隐私', '持续改进', '快速响应'], ans: 1, exp: '保护隐私。' },
+                { q: '客服流程中，处理客户疑虑之后紧接着是（  ）', opts: ['开场问候', '了解需求', '协商与合作细节', '后续跟进'], ans: 2, exp: '处理疑虑后进入协商。' },
+                { q: '客户服务人员与客户沟通时，应始终保持（  ）', opts: ['专业形象', '随意态度', '快速结束对话', '只回答简单问题'], ans: 0, exp: '保持专业。' },
+                { q: '以下哪个属于非语言沟通方式？（  ）', opts: ['电话交谈', '电子邮件', '肢体语言和表情', '短信'], ans: 2, exp: '肢体语言和表情是非语言。' },
+                { q: '客户服务中"持续改进"原则要求（  ）', opts: ['服务一成不变', '定期总结并优化服务流程', '忽略客户建议', '只处理新客户'], ans: 1, exp: '持续改进要求优化。' }
+            ],
+            fill: [
+                { q: '客户是接受或可能接受产品或服务的 ______（个人/组织皆可）。', ans: '对象' },
+                { q: '客服人员与客户沟通的第一环节是 ______ 与问候。', ans: '开场' },
+                { q: '沟通原则中，要求站在客户角度思考问题，称为 ______。', ans: '同理心' },
+                { q: '后续跟进与维护属于客服流程的 ______ 阶段。', ans: '后续' },
+                { q: '客服人员处理客户问题时，应提供有效的 ______。', ans: '解决方案' }
+            ],
+            judge: [
+                { q: '客户服务只需要处理投诉，不需要主动关怀。', ans: false, exp: '主动关怀也很重要。' },
+                { q: '积极倾听是指只听不说。', ans: false, exp: '倾听是积极理解，不是只听不说。' },
+                { q: '快速响应原则要求及时回复客户询问。', ans: true, exp: '快速响应即及时回复。' },
+                { q: '保护客户隐私是客服的重要职责。', ans: true, exp: '保护隐私是原则。' },
+                { q: '客服人员不需要团队合作能力。', ans: false, exp: '团队合作是必备素质。' }
+            ]
+        },
+        // 项目8 电商物流
+        {
+            name: '电子商务物流',
+            choice: [
+                { q: '电子商务物流的核心目标之一是（  ）', opts: ['增加商品库存', '以最低成本满足客户需求', '延长运输时间', '提高商品价格'], ans: 1, exp: '最低成本满足需求。' },
+                { q: '智慧物流中，实时跟踪包裹位置体现了（  ）', opts: ['智能化', '可视化', '自动化', '高效节能'], ans: 1, exp: '可视化即透明追踪。' },
+                { q: '物流系统中的核心是（  ）', opts: ['商品配送', '信息流管理', '售后服务', '仓储建设'], ans: 1, exp: '信息流是核心。' },
+                { q: '以下哪个是智慧物流的特征？（  ）', opts: ['手动操作', '低效率', '高效节能', '信息不透明'], ans: 2, exp: '高效节能是特征。' },
+                { q: '电商物流包含哪三大主要内容？（  ）', opts: ['商品配送、信息流管理、售后服务', '采购、生产、销售', '广告、促销、定价', '选品、上架、客服'], ans: 0, exp: '三大内容。' },
+                { q: '自动化仓库使用机器人拣货，体现了智慧物流的（  ）', opts: ['智能化', '可视化', '自动化', '高效节能'], ans: 2, exp: '自动分拣属自动化。' },
+                { q: '智慧物流利用大数据分析预测需求，这属于（  ）', opts: ['智能化', '可视化', '自动化', '高效节能'], ans: 0, exp: '智能分析属智能化。' },
+                { q: '售后服务在物流中属于（  ）', opts: ['不重要部分', '物流的重要组成部分', '与物流无关', '仅退货处理'], ans: 1, exp: '重要组成部分。' },
+                { q: '以下哪个技术常用于智慧物流？（  ）', opts: ['区块链', '物联网', '人工智能', '以上都是'], ans: 3, exp: '都是相关技术。' },
+                { q: '智慧物流与传统物流的最大区别是（  ）', opts: ['运输工具不同', '更加智能化、数据驱动', '成本更高', '速度更慢'], ans: 1, exp: '智能化和数据驱动是本质区别。' }
+            ],
+            fill: [
+                { q: '电子商务物流中，最直接的环节是 ______。', ans: '商品配送' },
+                { q: '智慧物流的特征包括智能化、可视化、自动化和 ______。', ans: '高效节能' },
+                { q: '物流系统的核心是 ______ 管理。', ans: '信息流' },
+                { q: '物联网在物流中主要用于 ______ 和数据采集。', ans: '实时监控' },
+                { q: '智慧物流的目标是提升物流运作 ______。', ans: '效率' }
+            ],
+            judge: [
+                { q: '电商物流只包括配送环节，不包括信息管理。', ans: false, exp: '包含信息流管理。' },
+                { q: '可视化意味着物流全程透明可追踪。', ans: true, exp: '可视化正确定义。' },
+                { q: '智慧物流不需要人工干预，完全自动化。', ans: false, exp: '仍需要人工监控和决策。' },
+                { q: '高效节能是智慧物流的重要特征。', ans: true, exp: '特征之一。' },
+                { q: '售后服务不属于电商物流范畴。', ans: false, exp: '售后服务是物流组成部分。' }
+            ]
+        },
+        // 项目9 电子支付
+        {
+            name: '电子商务支付方式',
+            choice: [
+                { q: '电子支付与传统现金支付相比，最大的优势是（  ）', opts: ['不需要网络', '方便快捷', '完全无风险', '无需任何设备'], ans: 1, exp: '方便快捷是最大优势。' },
+                { q: '使用手机扫描二维码付款属于（  ）', opts: ['网上支付', '电话支付', '移动支付', '现金支付'], ans: 2, exp: '扫码付款属移动支付。' },
+                { q: '第三方支付平台的核心作用是（  ）', opts: ['提供商品信息', '保障交易资金安全，解决信任问题', '降低商品价格', '加快物流速度'], ans: 1, exp: '核心是担保和安全。' },
+                { q: '以下哪个是典型的第三方支付平台？（  ）', opts: ['微信聊天', '支付宝', '淘宝网', '美团外卖'], ans: 1, exp: '支付宝是典型。' },
+                { q: '电子支付的特点不包括（  ）', opts: ['记录透明', '选择多样', '必须使用现金', '方便快捷'], ans: 2, exp: '不使用现金。' },
+                { q: '电话支付属于（  ）', opts: ['网上支付', '移动支付', '电子支付的一种类型', '现金支付'], ans: 2, exp: '电话支付是电子支付类型之一。' },
+                { q: '第三方支付平台通常与（  ）签约合作。', opts: ['物流公司', '各大银行', '电信运营商', '生产厂家'], ans: 1, exp: '与银行签约。' },
+                { q: '以下哪个不是电子支付的优势？（  ）', opts: ['便利性', '费用低廉', '促进商业发展', '必须去银行柜台'], ans: 3, exp: '去银行柜台是传统方式，非优势。' },
+                { q: '电子支付中，资金流转采用（  ）方式。', opts: ['现金', '数字化', '实物交换', '支票'], ans: 1, exp: '数字化方式。' },
+                { q: 'PayPal属于（  ）', opts: ['国内第三方支付', '国际第三方支付', '银行系统', '物流平台'], ans: 1, exp: 'PayPal是国际第三方支付。' }
+            ],
+            fill: [
+                { q: '电子支付的特点包括方便快捷、安全可靠、______ 和选择多样。', ans: '记录透明' },
+                { q: '第三方支付的中介模式核心是保障交易完成前的 ______ 安全。', ans: '资金' },
+                { q: '电子支付的类型有网上支付、电话支付和 ______。', ans: '移动支付' },
+                { q: '支付宝和财付通是典型的 ______ 支付平台。', ans: '第三方' },
+                { q: '电子支付通过 ______ 网络进行。', ans: '信息' }
+            ],
+            judge: [
+                { q: '电子支付完全不存在任何安全风险。', ans: false, exp: '存在风险。' },
+                { q: '移动支付属于电子支付的一种。', ans: true, exp: '移动支付是电子支付子类。' },
+                { q: '第三方支付可以解决买卖双方的信任问题。', ans: true, exp: '中介模式解决信任。' },
+                { q: '电话支付不需要使用电话线路。', ans: false, exp: '需要电话。' },
+                { q: '电子支付记录不透明，无法追溯。', ans: false, exp: '电子支付记录透明。' }
+            ]
+        },
+        // 项目10 网络营销
+        {
+            name: '网络营销',
+            choice: [
+                { q: '网络营销的4C理论中，"C"代表客户、便利、沟通和（  ）', opts: ['渠道', '成本', '商品', '促销'], ans: 1, exp: '成本Cost。' },
+                { q: '在搜索引擎上投放关键词广告，属于（  ）', opts: ['电子邮件营销', '搜索引擎营销', '内容营销', '体验营销'], ans: 1, exp: '搜索引擎营销。' },
+                { q: '通过发布有价值的文章或视频来吸引客户，属于（  ）', opts: ['社交媒体营销', '内容营销', '全媒体营销', '短视频营销'], ans: 1, exp: '内容营销。' },
+                { q: '与传统营销相比，网络营销的互动性（  ）', opts: ['更弱', '更强', '相同', '没有互动'], ans: 1, exp: '更强。' },
+                { q: '以下哪个是网络营销的常见形式？（  ）', opts: ['电视广告', '报纸广告', '电子邮件营销', '户外广告牌'], ans: 2, exp: '电子邮件营销是网络营销形式。' },
+                { q: '网络营销的覆盖范围通常是（  ）', opts: ['仅限本地', '仅限国内', '全球范围', '仅限一线城市'], ans: 2, exp: '全球覆盖。' },
+                { q: '传统营销的4P理论包括商品、价格、渠道和（  ）', opts: ['促销', '客户', '便利', '沟通'], ans: 0, exp: '促销Promotion。' },
+                { q: '网络营销中，效果评估比传统营销（  ）', opts: ['更困难', '更简单易行', '无法测量', '没有区别'], ans: 1, exp: '更简单，有在线工具。' },
+                { q: '短视频营销主要利用哪个平台？（  ）', opts: ['抖音', '微博', '电子邮件', '搜索引擎'], ans: 0, exp: '抖音是典型短视频平台。' },
+                { q: '全媒体营销强调的是（  ）', opts: ['只用一种媒体', '整合多种媒体渠道', '放弃传统媒体', '只做线上'], ans: 1, exp: '整合多种媒体渠道。' }
+            ],
+            fill: [
+                { q: '网络营销的核心理论是4C，其中"C"代表Customer、Convenience、Communication和 ______。', ans: 'Cost' },
+                { q: '利用社交媒体平台进行推广，属于 ______ 营销。', ans: '社交媒体' },
+                { q: '网络营销与传统营销的核心区别在于 ______ 和互动性。', ans: '渠道媒介' },
+                { q: '传统营销的4P中，P分别指Product、Price、Place和 ______。', ans: 'Promotion' },
+                { q: '体验营销强调让客户 ______ 产品或服务。', ans: '体验' }
+            ],
+            judge: [
+                { q: '网络营销只能覆盖年轻人群。', ans: false, exp: '可覆盖各年龄段。' },
+                { q: '网络营销成本通常高于传统电视广告。', ans: false, exp: '通常较低。' },
+                { q: '搜索引擎营销是网络营销的一种形式。', ans: true, exp: '是常见形式。' },
+                { q: '网络营销无法精准定位目标受众。', ans: false, exp: '可以精准定位。' },
+                { q: '全媒体营销只包括新媒体，不包括传统媒体。', ans: false, exp: '全媒体包括传统和新媒体。' }
+            ]
+        },
+        // 项目11 电子商务安全
+        {
+            name: '电子商务安全',
+            choice: [
+                { q: '电子商务安全的核心目标不包括（  ）', opts: ['完整性', '可用性', '便利性', '机密性'], ans: 2, exp: '便利性不是安全目标。' },
+                { q: '区块链技术在电商中最常用于（  ）', opts: ['商品溯源和防伪', '智能客服', '广告投放', '商品配送'], ans: 0, exp: '商品溯源是区块链典型应用。' },
+                { q: '使用人工智能识别欺诈交易，属于（  ）', opts: ['数据安全', '支付安全', '网络环境风险', '安全意识'], ans: 1, exp: '支付安全中的欺诈识别。' },
+                { q: '云计算在电子商务中主要提供（  ）', opts: ['数据存储和分析', '商品生产', '物流运输', '现场客服'], ans: 0, exp: '存储和分析。' },
+                { q: '以下哪个属于电子商务常见安全问题？（  ）', opts: ['商品质量', '数据安全', '价格太高', '库存不足'], ans: 1, exp: '数据安全是常见问题。' },
+                { q: '消费者缺乏网络安全意识可能导致（  ）', opts: ['商品涨价', '账户被盗或信息泄露', '物流延迟', '售后服务差'], ans: 1, exp: '账户被盗或信息泄露。' },
+                { q: '增强现实（AR）技术在电商中的应用是（  ）', opts: ['交易支付', '沉浸式购物体验', '物流追踪', '客服沟通'], ans: 1, exp: '沉浸式购物体验。' },
+                { q: '电子商务安全中，防止未经授权的访问属于（  ）', opts: ['完整性', '可用性', '机密性', '一致性'], ans: 2, exp: '机密性防止未授权访问。' },
+                { q: '大数据分析在安全方面的作用包括（  ）', opts: ['识别异常交易模式', '降低商品价格', '增加广告点击', '改善包装'], ans: 0, exp: '识别异常交易。' },
+                { q: '下列哪项措施不属于电子商务安全管理？（  ）', opts: ['加密客户数据', '定期系统漏洞扫描', '提高产品折扣', '员工安全培训'], ans: 2, exp: '提高折扣是营销，非安全。' }
+            ],
+            fill: [
+                { q: '电子商务安全要求保证系统的完整性、可用性、______ 和一致性。', ans: '机密性' },
+                { q: '区块链技术可以提供安全透明的 ______ 记录。', ans: '交易' },
+                { q: '人工智能可用于智能客服和 ______ 引擎。', ans: '推荐' },
+                { q: '电子商务常见安全问题包括数据安全、支付安全、______ 风险和安全意识不足。', ans: '网络环境' },
+                { q: '采用HTTPS协议可以增强 ______ 安全。', ans: '支付' }
+            ],
+            judge: [
+                { q: '电子商务安全只是技术问题，与员工培训无关。', ans: false, exp: '安全管理需要技术和意识结合。' },
+                { q: '虚拟现实（VR）与电子商务安全无关。', ans: true, exp: 'VR本身不直接解决安全问题。' },
+                { q: '支付安全是电子商务安全的重要内容。', ans: true, exp: '支付安全是重要内容。' },
+                { q: '云计算只能用于存储，不能用于数据分析。', ans: false, exp: '云计算也用于数据分析。' },
+                { q: '安全意识不足会导致安全漏洞。', ans: true, exp: '意识不足会导致风险。' }
+            ]
+        },
+        // 项目12 法律法规
+        {
+            name: '电子商务法律法规',
+            choice: [
+                { q: '电子商务法调整的是（  ）进行的商务活动。', opts: ['传统纸质合同', '现代电子信息技术手段', '口头约定', '现金交易'], ans: 1, exp: '现代电子信息技术。' },
+                { q: '先提价再打折的行为属于（  ）', opts: ['虚假宣传', '价格欺诈', '不正当竞争', '侵犯知识产权'], ans: 1, exp: '价格欺诈。' },
+                { q: '销售假冒注册商标的商品，属于（  ）', opts: ['虚假宣传', '价格欺诈', '侵犯知识产权', '不正当竞争'], ans: 2, exp: '侵犯知识产权。' },
+                { q: '商家雇佣水军刷好评和销量，属于（  ）', opts: ['刷单和虚假交易', '滥用市场支配地位', '偷税漏税', '发布违禁商品'], ans: 0, exp: '刷单虚假交易。' },
+                { q: '未经用户同意，将个人信息出售给第三方，属于（  ）', opts: ['泄露或非法使用用户数据', '不正当竞争', '价格欺诈', '虚假宣传'], ans: 0, exp: '泄露或非法使用用户数据。' },
+                { q: '电商平台强制商家"二选一"，属于（  ）', opts: ['正当竞争', '滥用市场支配地位', '侵犯知识产权', '虚假宣传'], ans: 1, exp: '滥用市场支配地位。' },
+                { q: '以下哪个属于电子商务领域的违法行为？（  ）', opts: ['明码标价', '及时发货', '未履行售后服务', '提供合格商品'], ans: 2, exp: '未履行售后是违法。' },
+                { q: '发布国家明令禁止销售的商品信息，属于（  ）', opts: ['不正当竞争', '发布违禁商品信息', '价格欺诈', '虚假宣传'], ans: 1, exp: '发布违禁商品信息。' },
+                { q: '偷税漏税行为违反了（  ）', opts: ['合同法', '税法', '知识产权法', '消费者权益保护法'], ans: 1, exp: '违反税法。' },
+                { q: '下列哪种行为不违反电子商务法？（  ）', opts: ['虚假宣传', '尊重用户隐私', '刷单炒信', '销售侵权商品'], ans: 1, exp: '尊重隐私是合法行为。' }
+            ],
+            fill: [
+                { q: '电子商务法规范的是运用 ______ 手段进行的商务活动。', ans: '电子信息技术' },
+                { q: '价格欺诈是指利用虚假的 ______ 手段欺骗消费者。', ans: '价格' },
+                { q: '侵犯知识产权包括销售 ______ 商品。', ans: '假冒' },
+                { q: '泄露用户数据属于侵犯 ______ 权的行为。', ans: '隐私' },
+                { q: '刷单和虚假交易会扰乱 ______ 秩序。', ans: '市场' }
+            ],
+            judge: [
+                { q: '电子商务法只保护消费者的权益，不保护商家。', ans: false, exp: '保护各方合法权益。' },
+                { q: '不正当竞争包括诋毁竞争对手。', ans: true, exp: '诋毁竞争对手属于不正当竞争。' },
+                { q: '发布违禁商品信息是合法的。', ans: false, exp: '是违法行为。' },
+                { q: '滥用市场支配地位是违法行为。', ans: true, exp: '是违法行为。' },
+                { q: '电商企业可以随意使用用户数据进行营销。', ans: false, exp: '需经用户同意。' }
+            ]
+        }
+    ];
+
+    // ============================================================
+    //  3. 工具 & 存储
+    // ============================================================
+    const STORAGE_KEY = 'ecom_quiz_data_v3';
+
+    function loadAllData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return {};
+    }
+
+    function saveAllData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getStudentData(name) {
+        const all = loadAllData();
+        if (!all[name]) {
+            all[name] = {
+                loginLogs: [],
+                levels: {}
+            };
+            saveAllData(all);
+        }
+        return all[name];
+    }
+
+    function addLoginLog(name) {
+        const data = getStudentData(name);
+        data.loginLogs.push(new Date().toLocaleString('zh-CN', { hour12: false }));
+        const all = loadAllData();
+        all[name] = data;
+        saveAllData(all);
+    }
+
+    function saveLevelDetails(name, levelIdx, details) {
+        const data = getStudentData(name);
+        data.levels[levelIdx] = {
+            completed: data.levels[levelIdx] ? data.levels[levelIdx].completed : false,
+            details: details
+        };
+        const all = loadAllData();
+        all[name] = data;
+        saveAllData(all);
+    }
+
+    function markLevelCompleted(name, levelIdx) {
+        const data = getStudentData(name);
+        if (!data.levels[levelIdx]) data.levels[levelIdx] = { details: [] };
+        data.levels[levelIdx].completed = true;
+        const all = loadAllData();
+        all[name] = data;
+        saveAllData(all);
+    }
+
+    function getLevelData(name, levelIdx) {
+        const data = getStudentData(name);
+        return data.levels[levelIdx] || { completed: false, details: [] };
+    }
+
+    // 种子随机打乱
+    function seededRandom(seed) {
+        let s = seed;
+        return function() {
+            s = (s * 9301 + 49297) % 233280;
+            return s / 233280;
+        };
+    }
+    function hashStr(s) {
+        let h = 0;
+        for (let i = 0; i < s.length; i++) {
+            h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+        }
+        return h || 12345;
+    }
+    function shuffleArray(arr, seedStr) {
+        const rng = seededRandom(hashStr(seedStr));
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // ============================================================
+    //  4. 应用状态 & 渲染
+    // ============================================================
+    let currentStudent = null;
+    let currentLevel = 0;
+    let levelQuestions = [];
+
+    const app = document.getElementById('app');
+
+    // 首页
+    function renderHome() {
+        app.innerHTML = `
+            <div class="card">
+                <div class="home-title">🍭 电商闯关乐园</div>
+                <div class="home-sub">选择你的名字，开始闯关吧！ (共11关，每关20题)</div>
+                <div class="flex-row">
+                    <button class="btn btn-primary" id="goTeacherBtn">👩‍🏫 教师入口</button>
+                </div>
+                <div class="student-grid">
+                    ${STUDENTS.map(s => `<button class="student-btn" data-student="${s}">${s}</button>`).join('')}
+                </div>
+                <div style="margin-top:18px;text-align:center;color:#a094b0;font-size:0.8rem;">
+                    🌟 合格标准：<strong>全部答对 (100%)</strong> 才能解锁下一关！
+                </div>
+            </div>
+        `;
+        document.querySelectorAll('.student-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.student;
+                currentStudent = name;
+                const prog = getStudentData(name);
+                let firstUnlocked = 0;
+                for (let i = 0; i < LEVELS_DATA.length; i++) {
+                    if (prog.levels[i] && prog.levels[i].completed) {
+                        firstUnlocked = i + 1;
+                    } else {
+                        break;
+                    }
+                }
+                if (firstUnlocked >= LEVELS_DATA.length) {
+                    currentLevel = LEVELS_DATA.length - 1;
+                } else {
+                    currentLevel = firstUnlocked;
+                }
+                addLoginLog(name);
+                initLevelQuestions(name, currentLevel);
+                renderLevel(name, currentLevel);
+            });
+        });
+        document.getElementById('goTeacherBtn').addEventListener('click', () => {
+            showTeacherLogin();
+        });
+    }
+
+    function initLevelQuestions(student, levelIdx) {
+        const levelData = LEVELS_DATA[levelIdx];
+        const seed = student + ':' + levelIdx;
+        let items = [];
+        levelData.choice.forEach((q, i) => {
+            items.push({ type: 'choice', index: i, data: q });
+        });
+        levelData.fill.forEach((q, i) => {
+            items.push({ type: 'fill', index: i, data: q });
+        });
+        levelData.judge.forEach((q, i) => {
+            items.push({ type: 'judge', index: i, data: q });
+        });
+        const shuffled = shuffleArray(items, seed);
+        const prog = getStudentData(student);
+        const saved = prog.levels[levelIdx] ? prog.levels[levelIdx].details : null;
+        levelQuestions = shuffled.map((item, idx) => {
+            let userAns = null, answered = false, correct = false, showFeedback = false;
+            if (saved && saved[idx]) {
+                userAns = saved[idx].userAns;
+                answered = true;
+                correct = saved[idx].correct;
+                showFeedback = true;
+            }
+            return {
+                ...item,
+                answered,
+                userAns,
+                correct,
+                showFeedback
+            };
+        });
+    }
+
+    function checkAnswer(q, userAns) {
+        if (q.type === 'choice') return userAns === q.data.ans;
+        if (q.type === 'fill') return userAns.trim() === q.data.ans;
+        if (q.type === 'judge') return userAns === q.data.ans;
+        return false;
+    }
+
+    function renderLevel(student, levelIdx) {
+        const prog = getStudentData(student);
+        const isCompleted = prog.levels[levelIdx] && prog.levels[levelIdx].completed;
+        const levelData = LEVELS_DATA[levelIdx];
+
+        let prevCompleted = true;
+        if (levelIdx > 0) {
+            prevCompleted = !!(prog.levels[levelIdx-1] && prog.levels[levelIdx-1].completed);
+        }
+        if (!prevCompleted && levelIdx > 0) {
+            currentLevel = levelIdx - 1;
+            renderLevel(student, currentLevel);
+            return;
+        }
+
+        const answeredCount = levelQuestions.filter(q => q.answered).length;
+        const total = levelQuestions.length;
+        const allAnswered = answeredCount === total;
+
+        let html = `
+            <div class="card">
+                <div class="top-bar">
+                    <span class="student-name">🌸 ${student}</span>
+                    <button class="btn btn-secondary" id="backHomeBtn">🏠 返回</button>
+                </div>
+                <div class="level-indicators">
+        `;
+        for (let i = 0; i < LEVELS_DATA.length; i++) {
+            const p = prog.levels[i];
+            const completed = p && p.completed;
+            let cls = 'level-dot';
+            if (i === levelIdx) cls += ' active';
+            if (completed) cls += ' completed';
+            else if (i > levelIdx) cls += ' locked';
+            if (i < levelIdx && !completed) cls += ' locked';
+            const label = i + 1;
+            const icon = completed ? '✅' : (i === levelIdx ? '⭐' : '🔒');
+            html += `<div class="${cls}" title="第${label}关">${icon}<span class="dot-label">${label}</span></div>`;
+        }
+        html += `</div>`;
+
+        html += `
+            <div class="level-header">
+                <div>
+                    <span class="level-name">📚 第${levelIdx+1}关：${levelData.name}</span>
+                    <div class="level-standard">🎯 合格标准：<strong>全部答对 (100%)</strong></div>
+                </div>
+                <span class="level-badge">${answeredCount}/${total}</span>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" style="width:${Math.round((answeredCount/total)*100)}%;"></div>
+            </div>
+        `;
+
+        if (isCompleted) {
+            html += `
+                <div class="level-complete">
+                    <div class="trophy">🎉</div>
+                    <h2>闯关成功！</h2>
+                    <div class="standard-pass">✅ 已合格 (100%正确)</div>
+                    <p style="color:#7a6f8a;margin:12px 0 18px;">太棒啦，全部答对！</p>
+                    ${levelIdx < LEVELS_DATA.length-1 ? `<button class="btn btn-primary" id="nextLevelBtn">🚀 下一关</button>` : `<button class="btn btn-primary" id="finishBtn">🏆 查看荣耀</button>`}
+                </div>
+            `;
+        } else {
+            // 渲染题目
+            levelQuestions.forEach((q, idx) => {
+                const isAnswered = q.answered;
+                const isCorrect = q.correct;
+                let statusClass = '';
+                if (isAnswered) statusClass = isCorrect ? 'correct' : 'wrong';
+
+                html += `<div class="question-block ${statusClass}" data-qidx="${idx}">`;
+                html += `<div class="q-header"><span class="q-index">#${idx+1}</span><span class="q-type">${q.type === 'choice' ? '选择' : q.type === 'fill' ? '填空' : '判断'}</span></div>`;
+                html += `<div class="q-text">${q.data.q}</div>`;
+
+                if (q.type === 'choice') {
+                    html += `<div class="q-options">`;
+                    q.data.opts.forEach((opt, oi) => {
+                        const checked = (isAnswered && q.userAns === oi) ? 'checked' : '';
+                        const disabled = isAnswered ? 'disabled' : '';
+                        html += `
+                            <label>
+                                <input type="radio" name="q${idx}" value="${oi}" ${checked} ${disabled}>
+                                ${String.fromCharCode(65+oi)}. ${opt}
+                            </label>
+                        `;
+                    });
+                    html += `</div>`;
+                } else if (q.type === 'fill') {
+                    const val = isAnswered ? q.userAns : '';
+                    const cls = isAnswered ? (isCorrect ? 'correct' : 'wrong') : '';
+                    html += `<div class="q-fill"><input type="text" id="fill_${idx}" value="${val}" placeholder="输入答案..." ${isAnswered ? 'disabled' : ''} class="${cls}"></div>`;
+                } else if (q.type === 'judge') {
+                    const val = isAnswered ? q.userAns : null;
+                    html += `<div class="q-judge">`;
+                    ['正确', '错误'].forEach((label, bi) => {
+                        const boolVal = bi === 0;
+                        const selected = (val !== null && val === boolVal) ? 'selected-' + (boolVal ? 'true' : 'false') : '';
+                        html += `
+                            <button class="judge-btn ${selected}" data-qidx="${idx}" data-val="${boolVal}" ${isAnswered ? 'disabled' : ''}>
+                                ${label}
+                            </button>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                if (isAnswered) {
+                    const ansText = q.type === 'choice' ? String.fromCharCode(65 + q.data.ans) : (q.type === 'judge' ? (q.data.ans ? '正确' : '错误') : q.data.ans);
+                    html += `
+                        <div class="q-feedback show">
+                            <div class="fb-answer">💡 正确答案：${ansText}</div>
+                            <div class="fb-explain">${q.data.exp || ''}</div>
+                        </div>
+                    `;
+                } else {
+                    html += `<div class="q-feedback"></div>`;
+                }
+                html += `</div>`;
+            });
+
+            // 操作按钮
+            const hasUnanswered = levelQuestions.some(q => !q.answered);
+            html += `
+                <div class="action-bar">
+                    <div>
+                        <button class="btn btn-primary" id="submitBtn" ${hasUnanswered ? 'disabled' : ''}>
+                            ✅ 提交答案
+                        </button>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button class="btn btn-danger" id="resetBtn">🔄 重置</button>
+                        ${levelIdx < LEVELS_DATA.length-1 ? `<button class="btn btn-secondary" id="nextLevelBtn" disabled>🔒 下一关</button>` : `<button class="btn btn-secondary" id="finishBtn" disabled>🏆 通关</button>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        html += `</div>`;
+        app.innerHTML = html;
+
+        // ---- 事件绑定 ----
+        document.getElementById('backHomeBtn')?.addEventListener('click', renderHome);
+
+        document.querySelectorAll('.q-options input[type="radio"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const block = input.closest('.question-block');
+                const idx = parseInt(block.dataset.qidx);
+                const val = parseInt(input.value);
+                levelQuestions[idx].userAns = val;
+                levelQuestions[idx].answered = true;
+                levelQuestions[idx].correct = checkAnswer(levelQuestions[idx], val);
+                levelQuestions[idx].showFeedback = true;
+                saveCurrentDetails(student, levelIdx);
+                renderLevel(student, levelIdx);
+            });
+        });
+
+        document.querySelectorAll('.q-fill input').forEach(inp => {
+            inp.addEventListener('blur', () => {
+                const block = inp.closest('.question-block');
+                if (!block) return;
+                const idx = parseInt(block.dataset.qidx);
+                const val = inp.value.trim();
+                if (val === '') return;
+                levelQuestions[idx].userAns = val;
+                levelQuestions[idx].answered = true;
+                levelQuestions[idx].correct = checkAnswer(levelQuestions[idx], val);
+                levelQuestions[idx].showFeedback = true;
+                saveCurrentDetails(student, levelIdx);
+                renderLevel(student, levelIdx);
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') inp.blur();
+            });
+        });
+
+        document.querySelectorAll('.judge-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.disabled) return;
+                const idx = parseInt(btn.dataset.qidx);
+                const val = btn.dataset.val === 'true';
+                levelQuestions[idx].userAns = val;
+                levelQuestions[idx].answered = true;
+                levelQuestions[idx].correct = checkAnswer(levelQuestions[idx], val);
+                levelQuestions[idx].showFeedback = true;
+                saveCurrentDetails(student, levelIdx);
+                renderLevel(student, levelIdx);
+            });
+        });
+
+        // 提交按钮
+        document.getElementById('submitBtn')?.addEventListener('click', () => {
+            const allAns = levelQuestions.every(q => q.answered);
+            if (!allAns) {
+                alert('还有题目没作答哦～ 全部完成才能提交！');
+                return;
+            }
+            const allCorrect = levelQuestions.every(q => q.correct);
+            if (!allCorrect) {
+                const wrongCount = levelQuestions.filter(q => !q.correct).length;
+                alert(`❌ 未达到合格标准！有 ${wrongCount} 道题答错了，请修正后再提交。\n（合格需要 100% 正确）`);
+                return;
+            }
+            // 全部正确，标记完成
+            markLevelCompleted(student, levelIdx);
+            saveCurrentDetails(student, levelIdx);
+            renderLevel(student, levelIdx);
+        });
+
+        const nextBtn = document.getElementById('nextLevelBtn');
+        if (nextBtn) {
+            const completed = prog.levels[levelIdx] && prog.levels[levelIdx].completed;
+            if (completed) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = '🚀 下一关';
+                nextBtn.addEventListener('click', () => {
+                    if (currentLevel < LEVELS_DATA.length - 1) {
+                        currentLevel++;
+                        initLevelQuestions(student, currentLevel);
+                        renderLevel(student, currentLevel);
+                    }
+                });
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.textContent = '🔒 下一关 (需合格)';
+            }
+        }
+
+        const finishBtn = document.getElementById('finishBtn');
+        if (finishBtn) {
+            const completed = prog.levels[levelIdx] && prog.levels[levelIdx].completed;
+            if (completed) {
+                finishBtn.disabled = false;
+                finishBtn.textContent = '🏆 查看荣耀';
+                finishBtn.addEventListener('click', () => renderCompleteAll(student));
+            } else {
+                finishBtn.disabled = true;
+                finishBtn.textContent = '🔒 需合格';
+            }
+        }
+
+        document.getElementById('resetBtn')?.addEventListener('click', () => {
+            if (confirm('重置当前关卡的所有进度？')) {
+                const data = getStudentData(student);
+                delete data.levels[levelIdx];
+                const all = loadAllData();
+                all[student] = data;
+                saveAllData(all);
+                initLevelQuestions(student, levelIdx);
+                renderLevel(student, levelIdx);
+            }
+        });
+    }
+
+    function saveCurrentDetails(student, levelIdx) {
+        const details = levelQuestions.map(q => ({
+            userAns: q.userAns,
+            correct: q.correct,
+            timestamp: new Date().toLocaleString('zh-CN', { hour12: false })
+        }));
+        saveLevelDetails(student, levelIdx, details);
+    }
+
+    function renderCompleteAll(student) {
+        const prog = getStudentData(student);
+        let completedCount = 0;
+        for (let i = 0; i < LEVELS_DATA.length; i++) {
+            if (prog.levels[i] && prog.levels[i].completed) completedCount++;
+        }
+        app.innerHTML = `
+            <div class="card" style="text-align:center;padding:50px 30px;">
+                <div style="font-size:5rem;">🏅</div>
+                <h1 style="font-size:2.2rem;color:#4a3f5c;margin:16px 0 10px;">${student} 的闯关荣耀</h1>
+                <p style="font-size:1.2rem;color:#7a6f8a;">已完成 ${completedCount} / ${LEVELS_DATA.length} 关</p>
+                ${completedCount === LEVELS_DATA.length ? '<p style="font-size:1.5rem;color:#c45a7a;margin:20px 0;">🌟 全部通关！你太棒啦！ 🌟</p>' : '<p style="color:#a094b0;margin:16px 0;">继续加油，剩余关卡等你挑战！</p>'}
+                <button class="btn btn-secondary" id="backHomeFromComplete" style="margin-top:20px;">🏠 返回首页</button>
+            </div>
+        `;
+        document.getElementById('backHomeFromComplete').addEventListener('click', renderHome);
+    }
+
+    // ============================================================
+    //  5. 教师后台 (密码 123456)
+    // ============================================================
+    function showTeacherLogin() {
+        app.innerHTML = `
+            <div class="login-overlay" id="loginOverlay">
+                <div class="login-box">
+                    <h2>👩‍🏫 教师登录</h2>
+                    <div class="error-msg" id="loginError"></div>
+                    <input type="password" id="pwdInput" placeholder="请输入密码" />
+                    <button id="loginBtn">登录</button>
+                    <div style="margin-top:12px;text-align:center;"><button class="btn btn-secondary" id="cancelLoginBtn">取消</button></div>
+                </div>
+            </div>
+        `;
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const pwd = document.getElementById('pwdInput').value;
+            if (pwd === '123456') {
+                document.getElementById('loginOverlay').remove();
+                renderTeacherDashboard();
+            } else {
+                document.getElementById('loginError').textContent = '❌ 密码错误，请重试';
+            }
+        });
+        document.getElementById('cancelLoginBtn').addEventListener('click', () => {
+            document.getElementById('loginOverlay').remove();
+            renderHome();
+        });
+        document.getElementById('pwdInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('loginBtn').click();
+        });
+    }
+
+    function renderTeacherDashboard() {
+        const all = loadAllData();
+        let html = `
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                    <h2 style="color:#4a3f5c;">📊 全班闯关总览</h2>
+                    <button class="btn btn-secondary" id="backHomeFromTeacher">🏠 返回</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>姓名</th><th>通关数</th><th>最后登录</th><th>操作</th></tr></thead>
+                        <tbody>
+        `;
+        STUDENTS.forEach(name => {
+            const data = all[name] || { loginLogs: [], levels: {} };
+            const completedCount = Object.values(data.levels).filter(l => l && l.completed).length;
+            const lastLogin = data.loginLogs && data.loginLogs.length > 0 ? data.loginLogs[data.loginLogs.length-1] : '从未登录';
+            html += `
+                <tr>
+                    <td><strong>${name}</strong></td>
+                    <td>${completedCount} / ${LEVELS_DATA.length}</td>
+                    <td>${lastLogin}</td>
+                    <td><button class="btn btn-primary" data-student="${name}" style="padding:4px 16px;font-size:0.8rem;">查看详情</button></td>
+                </tr>
+            `;
+        });
+        html += `</tbody></table></div></div>`;
+        app.innerHTML = html;
+        document.getElementById('backHomeFromTeacher').addEventListener('click', renderHome);
+        document.querySelectorAll('[data-student]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.student;
+                showStudentDetail(name);
+            });
+        });
+    }
+
+    function showStudentDetail(name) {
+        const data = getStudentData(name);
+        const all = loadAllData();
+        const studentData = all[name] || { loginLogs: [], levels: {} };
+        let html = `
+            <div class="modal-overlay" id="detailModal">
+                <div class="modal-card">
+                    <button class="close-btn" id="closeDetail">✕</button>
+                    <h2>🌸 ${name} 的闯关详情</h2>
+                    <div style="margin:12px 0;">
+                        <strong>登录记录：</strong>
+                        ${studentData.loginLogs && studentData.loginLogs.length ? studentData.loginLogs.map(t => `<div class="login-log">🕐 ${t}</div>`).join('') : '无记录'}
+                    </div>
+                    <hr style="border-color:#ede8f5;margin:16px 0;">
+                    <div>
+                        <strong>各关卡答题记录（合格标准：100%正确）：</strong>
+        `;
+        for (let i = 0; i < LEVELS_DATA.length; i++) {
+            const level = studentData.levels[i];
+            const completed = level && level.completed;
+            const details = level && level.details ? level.details : [];
+            html += `
+                <div style="margin:10px 0;padding:10px 14px;background:#f8f6fc;border-radius:16px;border-left:4px solid ${completed ? '#88c88a' : '#e0d8ec'};">
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;">
+                        <strong>第${i+1}关：${LEVELS_DATA[i].name}</strong>
+                        <span class="badge ${completed ? 'badge-success' : 'badge-danger'}">${completed ? '✅ 已合格' : '⏳ 未合格'}</span>
+                    </div>
+                    ${details.length ? details.map((d, idx) => `
+                        <div class="detail-item">
+                            <div class="q-text">题目 ${idx+1}：${d.userAns !== undefined ? (typeof d.userAns === 'boolean' ? (d.userAns ? '正确' : '错误') : d.userAns) : '未作答'}</div>
+                            <div class="meta">${d.correct ? '✅ 正确' : '❌ 错误'}  ·  ${d.timestamp || ''}</div>
+                        </div>
+                    `).join('') : '<div style="color:#a094b0;font-size:0.85rem;">暂无答题记录</div>'}
+                </div>
+            `;
+        }
+        html += `</div></div></div>`;
+        app.insertAdjacentHTML('beforeend', html);
+        document.getElementById('closeDetail').addEventListener('click', () => {
+            document.getElementById('detailModal').remove();
+        });
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) document.getElementById('detailModal').remove();
+        });
+    }
+
+    // ============================================================
+    //  6. 启动
+    // ============================================================
+    renderHome();
+</script>
+</body>
+</html>
